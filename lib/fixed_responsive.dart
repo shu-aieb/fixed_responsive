@@ -9,8 +9,10 @@ import 'dart:ui';
 extension FixedResponsive on num {
   /// Base multiplier calculated against a standard 390dp mobile width (e.g., iPhone 14).
   double get fixedScale {
-    // Safely get the physical dimensions of the current device screen
-    final FlutterView view = PlatformDispatcher.instance.views.first;
+    // MAGIC FIX: We use WidgetsBinding instead of PlatformDispatcher directly.
+    // This ensures that the Flutter Test framework can safely mock the screen size!
+    final FlutterView view =
+        WidgetsBinding.instance.platformDispatcher.views.first;
 
     // shortestSide ignores orientation. It always returns the width in portrait mode,
     // or the height in landscape mode.
