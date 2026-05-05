@@ -1,0 +1,17 @@
+name: fixed_responsive
+description: A mobile-first scaling extension that calculates sizes based on the shortest screen side, preventing layout breaks on rotation while scaling perfectly for tablets.
+version: 1.0.0
+homepage: https://github.com/shu-aieb/fixed_responsive
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+  flutter: '>=3.10.0' # Required for PlatformDispatcher
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
